@@ -1,12 +1,17 @@
 package com.unisales.piemanager.user.dto;
 
 import com.unisales.piemanager.user.model.Profile;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 
 public class UserUpdateRequest {
 
     @Size(max = 120, message = "username must have up to 120 chars")
     private String username;
+
+    @Email(message = "email must be valid")
+    @Size(max = 180, message = "email must have up to 180 chars")
+    private String email;
 
     @Size(min = 6, max = 120, message = "password must be between 6 and 120 chars")
     private String password;
@@ -19,6 +24,14 @@ public class UserUpdateRequest {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getPassword() {
